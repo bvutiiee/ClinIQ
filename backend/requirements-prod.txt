@@ -1,0 +1,29 @@
+# Minimal production dependencies for CliniQ backend on VPS.
+# Auto-generated from actual imports (see backend/server.py + services/).
+# Full sandbox requirements.txt contains GPU/CUDA/torch bloat not needed here.
+
+# Web framework
+fastapi==0.110.1
+uvicorn[standard]==0.25.0
+starlette==0.37.2
+python-multipart==0.0.32
+
+# Data / validation
+pydantic[email]==2.13.4
+python-dotenv==1.2.2
+
+# MongoDB
+motor==3.3.1
+pymongo==4.6.3
+
+# HTTP client
+httpx==0.28.1
+
+# PDF generation
+reportlab==4.2.5
+
+# Audio buffer math (numpy only — no torch/librosa)
+numpy>=1.26,<3.0
+
+# Emergent LLM (OpenAI Whisper + Claude Sonnet)
+emergentintegrations==0.2.0
