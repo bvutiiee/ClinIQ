@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: hsl(40 20% 98%);
+    color: hsl(163 38% 18%);
+}
+
+.font-display { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+.font-mono-clin { font-family: 'IBM Plex Mono', monospace; }
+
+@layer base {
+    :root {
+        --background: 40 20% 98%;
+        --foreground: 163 38% 18%;
+        --card: 40 25% 100%;
+        --card-foreground: 163 38% 18%;
+        --popover: 40 25% 100%;
+        --popover-foreground: 163 38% 18%;
+        --primary: 163 38% 18%;
+        --primary-foreground: 40 20% 98%;
+        --secondary: 40 15% 92%;
+        --secondary-foreground: 163 38% 18%;
+        --muted: 40 15% 90%;
+        --muted-foreground: 163 20% 40%;
+        --accent: 10 45% 56%;
+        --accent-foreground: 40 20% 98%;
+        --destructive: 10 65% 48%;
+        --destructive-foreground: 40 20% 98%;
+        --border: 40 15% 85%;
+        --input: 40 15% 85%;
+        --ring: 163 38% 30%;
+        --radius: 0.5rem;
+    }
+    .dark {
+        --background: 163 25% 8%;
+        --foreground: 40 20% 92%;
+        --card: 163 22% 12%;
+        --card-foreground: 40 20% 92%;
+        --popover: 163 22% 12%;
+        --popover-foreground: 40 20% 92%;
+        --primary: 40 20% 92%;
+        --primary-foreground: 163 38% 18%;
+        --secondary: 163 18% 18%;
+        --secondary-foreground: 40 20% 92%;
+        --muted: 163 18% 18%;
+        --muted-foreground: 40 10% 65%;
+        --accent: 10 45% 56%;
+        --accent-foreground: 40 20% 98%;
+        --destructive: 10 65% 48%;
+        --destructive-foreground: 40 20% 98%;
+        --border: 163 18% 22%;
+        --input: 163 18% 22%;
+        --ring: 40 20% 70%;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+    h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+}
+
+/* Waveform bars */
+@keyframes wf-pulse {
+    0%,100% { transform: scaleY(0.4); }
+    50%     { transform: scaleY(1.0); }
+}
+.wf-bar {
+    display: inline-block;
+    width: 3px;
+    height: 18px;
+    margin-right: 3px;
+    background: hsl(163 38% 18%);
+    border-radius: 2px;
+    transform-origin: center;
+    animation: wf-pulse 1.1s ease-in-out infinite;
+}
+.wf-bar:nth-child(2) { animation-delay: .15s; }
+.wf-bar:nth-child(3) { animation-delay: .30s; }
+.wf-bar:nth-child(4) { animation-delay: .45s; }
+.wf-bar:nth-child(5) { animation-delay: .60s; }
+
+/* Live recording red dot */
+@keyframes rec-pulse {
+    0%,100% { opacity: 0.55; box-shadow: 0 0 0 0 hsl(10 65% 48% / 0.5); }
+    50%     { opacity: 1;    box-shadow: 0 0 0 6px hsl(10 65% 48% / 0.0); }
+}
+.rec-dot {
+    width: 10px; height: 10px; border-radius: 999px;
+    background: hsl(10 65% 48%);
+    animation: rec-pulse 1.4s ease-in-out infinite;
+}
+
+/* Bubble entrance */
+@keyframes bubble-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.bubble-in { animation: bubble-in 0.25s ease-out both; }
+
+/* Custom selection */
+::selection { background: hsl(163 38% 18%); color: hsl(40 20% 98%); }

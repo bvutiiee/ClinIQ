@@ -1,0 +1,104 @@
+{
+  "project_name": "CliniQ - Speaker Diarization",
+  "theme_strategy": "Light Theme Priority (Medical Context - Organic & Earthy archetype to build trust and calm). Dark mode is supported but defaults to Light.",
+  "typography": {
+    "headings": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "800"],
+      "usage": "Use tight letter spacing (tracking-tight) for all headings above 32px. Do NOT use Inter for headings."
+    },
+    "body": {
+      "font_family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Used for transcription text, logs, and dense UI components to maintain readability and data clarity."
+    },
+    "mono": {
+      "font_family": "IBM Plex Mono, monospace",
+      "usage": "Used for timestamps, overlaps, and exact clinical metrics."
+    }
+  },
+  "colors": {
+    "archetype": "ORGANIC & EARTHY",
+    "background": "hsl(40 20% 98%)", 
+    "foreground": "hsl(163 38% 18%)",
+    "primary": "hsl(163 38% 18%)", 
+    "primary_foreground": "hsl(40 20% 98%)",
+    "secondary": "hsl(135 12% 56%)",
+    "secondary_foreground": "hsl(163 38% 18%)",
+    "accent": "hsl(10 45% 56%)", 
+    "accent_foreground": "hsl(40 20% 98%)",
+    "accent_description": "Terracotta for overlap detected flags and urgent highlights.",
+    "muted": "hsl(40 15% 90%)",
+    "muted_foreground": "hsl(163 20% 40%)",
+    "border": "hsl(40 15% 85%)",
+    "speaker_colors": [
+      "hsl(163 38% 18%)", 
+      "hsl(200 40% 45%)", 
+      "hsl(35 60% 55%)", 
+      "hsl(270 30% 55%)"
+    ],
+    "notes": "NO pure white or pure black. Never use Teal (#1B93A4) as it is forbidden for dashboards."
+  },
+  "layouts": {
+    "density": "High Density Grid (Bento Mode B) mixed with Generous Spacing for readability.",
+    "spacing_scale": "p-4 to p-8 internally for cards. Margins should be generous.",
+    "surfaces": "Flat Solid surfaces ONLY. Do NOT use Glassmorphism in clinical views (prevents visual refraction of data). Max 8px border-radius.",
+    "alignment": "Optical alignment over geometrical. Left-align dense medical data, transcripts, and logs."
+  },
+  "components": {
+    "chat_transcript": {
+      "style": "Speaker-labeled bubbles with distinct left/right/center alignments. Use the speaker_colors array for border/chip colors. Editable chips on hover.",
+      "overlap_flag": "Terracotta (Accent) text or border with 'Overlap Detected' mono text and a warning icon."
+    },
+    "voice_profiling_panel": {
+      "style": "Right or top aligned. Uses avatars with dynamic sound wave visualizers. Compact flat cards without heavy drop shadows (use 1px border)."
+    },
+    "language_badges": {
+      "style": "Small uppercase tracking-wide badges (e.g., HINDI, TAMIL). Rounded-full, muted background, distinct foreground."
+    },
+    "toasts": {
+      "library": "sonner",
+      "style": "Flat, solid background, 1px border. 'New Speaker Detected' should use a subtle animation and auto-dismiss."
+    }
+  },
+  "motion": {
+    "general": "Minimalist micro-interactions. No bouncy animations.",
+    "waveforms": "Smooth CSS scaleY animations for real-time streaming audio indicators.",
+    "transitions": "Use specific properties (e.g. 'transition: background-color 0.2s ease'). NEVER use 'transition: all'."
+  },
+  "media": {
+    "image_urls": {
+      "doctor_avatar_1": {
+        "url": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHw0fHxkb2N0b3IlMjBwb3J0cmFpdCUyMGNsaW5pY3xlbnwwfHx8fDE3ODQ2NTkxNDB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Doctor Avatar"
+      },
+      "doctor_avatar_2": {
+        "url": "https://images.pexels.com/photos/6235010/pexels-photo-6235010.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Doctor Avatar"
+      },
+      "abstract_speaker_texture": {
+        "url": "https://images.unsplash.com/photo-1596486935250-3ca1fb5c45b8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMHdhcm0lMjBzYW5kJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODQ2NTkxNDB8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Generic Unknown Speaker Background/Texture"
+      }
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use crisp, standard weight icons. Never use AI emojis."
+  },
+  "accessibility": {
+    "contrast": "APCA/WCAG AA compliant. Minimum 4.5:1 for standard text. Never use text color on hover that falls below contrast.",
+    "testing": "All interactive/key elements MUST include 'data-testid' attribute (e.g., data-testid='start-consultation-btn').",
+    "transparency": "DO NOT use transparent backgrounds in headers or overlays."
+  },
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Break the standard Vercel/Stripe pattern. Make it look like a high-end medical terminal.",
+    "Apply 'Flat Solid' surfaces. Medical dashboards should not use frosted glassmorphism (reduces clarity). Use flat colors with 1px subtle borders.",
+    "Do NOT center align the app container. No '.App { text-align: center; }'. Left-align all transcript blocks.",
+    "All interactions must have defined hover/focus states with specific transitions (never 'transition: all').",
+    "Every button and interactive element must use a `data-testid` attribute (e.g., data-testid='speaker-rename-input').",
+    "Ensure 'index.css' correctly defines the custom fonts and updates the standard Tailwind variables with the provided Organic & Earthy palette.",
+    "Ensure the layout relies on a clear, direct HTML structure + Tailwind. Don't overuse Shadcn generic Cards for complex custom timeline/transcript flows.",
+    "Use 'sonner' for all toasts (New Speaker Detected alerts)."
+  ]
+}
